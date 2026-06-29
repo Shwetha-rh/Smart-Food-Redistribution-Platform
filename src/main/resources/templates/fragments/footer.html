@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<footer class="footer" th:fragment="body">
+
+    <div class="footer-container">
+
+        <!-- =========================
+                COMPANY
+        ========================= -->
+
+        <div class="footer-column">
+
+            <div class="footer-logo">
+
+                <span class="footer-logo-icon">🍱</span>
+
+                <div>
+
+                    <h2>Smart Food</h2>
+
+                    <small>Redistribution Platform</small>
+
+                </div>
+
+            </div>
+
+            <p class="footer-about">
+
+                Smart Food Redistribution Platform connects restaurants,
+                hotels, NGOs and volunteers to reduce food waste and
+                deliver surplus food to people who need it most.
+
+            </p>
+
+            <div class="footer-social">
+
+                <a href="#" title="Facebook">📘</a>
+
+                <a href="#" title="Instagram">📷</a>
+
+                <a href="#" title="Twitter">🐦</a>
+
+                <a href="#" title="LinkedIn">💼</a>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+                QUICK LINKS
+        ========================= -->
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <ul>
+
+                <li><a th:href="@{/}">Home</a></li>
+
+                <li><a th:href="@{/about}">About Us</a></li>
+
+                <li><a th:href="@{/food}">Donate Food</a></li>
+
+                <li><a th:href="@{/available-food}">Available Food</a></li>
+
+            </ul>
+
+        </div>
+
+        <!-- =========================
+                SERVICES
+        ========================= -->
+
+        <div class="footer-column">
+
+            <h3>Services</h3>
+
+            <ul>
+
+                <li><a th:href="@{/register}">Register</a></li>
+
+                <li><a th:href="@{/login}">Login</a></li>
+
+                <li><a th:href="@{/ngo-dashboard}">NGO Portal</a></li>
+
+                <li><a th:href="@{/volunteer-dashboard}">Volunteer Portal</a></li>
+
+            </ul>
+
+        </div>
+
+        <!-- =========================
+                CONTACT
+        ========================= -->
+
+        <div class="footer-column">
+
+            <h3>Contact</h3>
+
+            <p>📍 Bangalore, Karnataka</p>
+
+            <p>📧 support@smartfood.com</p>
+
+            <p>📞 +91 98765 43210</p>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            COPYRIGHT
+    ========================= -->
+
+    <div class="footer-bottom">
+
+        © 2026 Smart Food Redistribution Platform |
+        Built with ❤️ to Reduce Food Waste and Help Communities.
+
+    </div>
+
+</footer>
+
+</body>
+
+</html>

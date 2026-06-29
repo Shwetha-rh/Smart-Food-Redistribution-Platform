@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Volunteer Dashboard | Smart Food
+
+    </title>
+
+    <!-- Global CSS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <!-- Navbar -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/navbar.css}">
+
+    <!-- Volunteer Dashboard -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/volunteer-dashboard.css}">
+
+    <!-- Footer -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/footer.css}">
+
+</head>
+
+<body>
+
+<!-- =========================
+        NAVBAR
+========================= -->
+
+<div th:replace="~{fragments/navbar :: body}"></div>
+
+<!-- =========================
+        DASHBOARD
+========================= -->
+
+<section class="volunteer-dashboard">
+
+    <div class="dashboard-header">
+
+        <span class="dashboard-badge">
+
+            🚚 Volunteer Portal
+
+        </span>
+
+        <h1>
+
+            Welcome Volunteer 👋
+
+        </h1>
+
+        <p>
+
+            Help collect and deliver food safely.
+            Every successful delivery brings hope to families in need.
+
+        </p>
+
+    </div>
+
+    <!-- =========================
+            QUICK STATS
+    ========================= -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                📦
+
+            </div>
+
+            <h2>
+
+                12
+
+            </h2>
+
+            <p>
+
+                Assigned Pickups
+
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                🚚
+
+            </div>
+
+            <h2>
+
+                8
+
+            </h2>
+
+            <p>
+
+                In Progress
+
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                ✅
+
+            </div>
+
+            <h2>
+
+                28
+
+            </h2>
+
+            <p>
+
+                Deliveries Completed
+
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                ❤️
+
+            </div>
+
+            <h2>
+
+                620
+
+            </h2>
+
+            <p>
+
+                Meals Delivered
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            FOOD ASSIGNMENTS
+    ========================= -->
+
+    <div class="volunteer-grid">
+
+        <div class="volunteer-card"
+
+             th:each="food : ${foods}">
+
+            <div class="volunteer-icon">
+
+                🍱
+
+            </div>
+
+            <h2 th:text="${food.foodTitle}">
+
+                Veg Biryani
+
+            </h2>
+
+            <p>
+
+                <strong>👤 Donor:</strong>
+
+                <span th:text="${food.donorName}">
+
+                    Shwetha
+
+                </span>
+
+            </p>
+
+            <p>
+
+                <strong>📍 Pickup:</strong>
+
+                <span th:text="${food.pickupAddress}">
+
+                    MG Road
+
+                </span>
+
+            </p>
+
+            <p>
+
+                <strong>🏙 City:</strong>
+
+                <span th:text="${food.city}">
+
+                    Bangalore
+
+                </span>
+
+            </p>
+
+            <p>
+
+                <strong>⚖ Quantity:</strong>
+
+                <span th:text="${food.quantityKg}">
+
+                    10
+
+                </span>
+
+                Kg
+
+            </p>
+
+            <p>
+
+                <strong>🍽 Servings:</strong>
+
+                <span th:text="${food.servings}">
+
+                    20
+
+                </span>
+
+            </p>
+
+            <p>
+
+                <strong>Status:</strong>
+
+                <span class="status"
+
+                      th:text="${food.status}">
+
+                    CLAIMED
+
+                </span>
+
+            </p>
+                        <!-- =========================
+                    ACTION BUTTONS
+            ========================= -->
+
+            <div class="volunteer-actions">
+
+                <form
+                        th:action="@{/pickup/{id}(id=${food.id})}"
+                        method="post">
+
+                    <button
+
+                            class="pickup-btn"
+
+                            type="submit">
+
+                        📦 Mark as Picked Up
+
+                    </button>
+
+                </form>
+
+                <form
+                        th:action="@{/deliver/{id}(id=${food.id})}"
+                        method="post">
+
+                    <button
+
+                            class="deliver-btn"
+
+                            type="submit">
+
+                        ✅ Mark as Delivered
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            VOLUNTEER BANNER
+    ========================= -->
+
+    <div class="dashboard-banner">
+
+        <h2>
+
+            ❤️ Thank You For Volunteering
+
+        </h2>
+
+        <p>
+
+            Every pickup and every delivery you complete helps reduce
+            food waste and provides nutritious meals to people who need
+            them most. Your dedication makes a real difference in our
+            community.
+
+        </p>
+
+        <a th:href="@{/volunteer-dashboard}"
+
+           class="dashboard-btn">
+
+            🚚 View My Assignments
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- =========================
+        FOOTER
+========================= -->
+
+<div th:replace="~{fragments/footer :: body}"></div>
+
+</body>
+
+</html>

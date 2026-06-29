@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Food Details | Smart Food
+
+    </title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/navbar.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/food-details.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/footer.css}">
+
+</head>
+
+<body>
+
+<!-- =========================
+        NAVBAR
+========================= -->
+
+<div th:replace="~{fragments/navbar :: body}"></div>
+
+<!-- =========================
+        PAGE
+========================= -->
+
+<section class="food-details">
+
+    <div class="page-header">
+
+        <span class="page-badge">
+
+            🍛 Donation Details
+
+        </span>
+
+        <h1>
+
+            Food Details
+
+        </h1>
+
+        <p>
+
+            Review donation information and assign a volunteer
+            for pickup and delivery.
+
+        </p>
+
+    </div>
+
+    <div class="details-card">
+
+        <div class="details-icon">
+
+            🍱
+
+        </div>
+
+        <h2 th:text="${food.foodTitle}">
+
+            Veg Biryani
+
+        </h2>
+
+        <div class="details-grid">
+
+            <div class="detail-box">
+
+                <strong>👤 Donor</strong>
+
+                <span th:text="${food.donorName}">
+
+                    Shwetha
+
+                </span>
+
+            </div>
+
+            <div class="detail-box">
+
+                <strong>📞 Phone</strong>
+
+                <span th:text="${food.phoneNumber}">
+
+                    9876543210
+
+                </span>
+
+            </div>
+
+            <div class="detail-box">
+
+                <strong>📍 Pickup Address</strong>
+
+                <span th:text="${food.pickupAddress}">
+
+                    MG Road
+
+                </span>
+
+            </div>
+
+            <div class="detail-box">
+
+                <strong>🏙 City</strong>
+
+                <span th:text="${food.city}">
+
+                    Bangalore
+
+                </span>
+
+            </div>
+
+            <div class="detail-box">
+
+                <strong>🌎 State</strong>
+
+                <span th:text="${food.state}">
+
+                    Karnataka
+
+                </span>
+
+            </div>
+
+            <div class="detail-box">
+
+                <strong>📮 Pincode</strong>
+
+                <span th:text="${food.pincode}">
+
+                    560001
+
+                </span>
+
+            </div>
+
+            <div class="detail-box">
+
+                <strong>⚖ Quantity</strong>
+
+                <span>
+
+                    <span th:text="${food.quantityKg}"></span> Kg
+
+                </span>
+
+            </div>
+
+            <div class="detail-box">
+
+                <strong>🍽 Servings</strong>
+
+                <span th:text="${food.servings}">
+
+                    20
+
+                </span>
+
+            </div>
+
+            <div class="detail-box full-width">
+
+                <strong>⏰ Pickup Time</strong>
+
+                <span>
+
+                    <span th:text="${#temporals.format(food.pickupStartTime,'dd MMM yyyy hh:mm a')}"></span>
+
+                    -
+
+                    <span th:text="${#temporals.format(food.pickupEndTime,'dd MMM yyyy hh:mm a')}"></span>
+
+                </span>
+
+            </div>
+
+            <div class="detail-box full-width">
+
+                <strong>⌛ Expiry Time</strong>
+
+                <span th:text="${#temporals.format(food.expiryTime,'dd MMM yyyy hh:mm a')}">
+
+                </span>
+
+            </div>
+
+            <div class="detail-box full-width">
+
+                <strong>Status</strong>
+
+                <span class="status-badge"
+
+                      th:text="${food.status}">
+
+                    CLAIMED
+
+                </span>
+
+            </div>
+
+        </div>
+                <!-- =========================
+                ASSIGN VOLUNTEER
+        ========================= -->
+
+        <div class="assign-section">
+
+            <h3>
+
+                🚚 Assign Volunteer
+
+            </h3>
+
+            <p>
+
+                Select an available volunteer to pick up and deliver
+                this food donation safely.
+
+            </p>
+
+            <form th:action="@{/assign-volunteer}"
+
+                  method="post">
+
+                <input
+
+                        type="hidden"
+
+                        name="foodId"
+
+                        th:value="${food.id}">
+
+                <label>
+
+                    Select Volunteer
+
+                </label>
+
+                <select
+
+                        class="volunteer-select"
+
+                        name="volunteerId"
+
+                        required>
+
+                    <option value="">
+
+                        Choose Volunteer
+
+                    </option>
+
+                    <option
+
+                            th:each="volunteer : ${volunteers}"
+
+                            th:value="${volunteer.id}"
+
+                            th:text="${volunteer.fullName}">
+
+                    </option>
+
+                </select>
+
+                <button
+
+                        type="submit"
+
+                        class="assign-btn">
+
+                    🚚 Assign Volunteer
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            INFORMATION BANNER
+    ========================= -->
+
+    <div class="info-banner">
+
+        <h2>
+
+            🤝 Safe & Timely Food Distribution
+
+        </h2>
+
+        <p>
+
+            Assign a volunteer promptly to ensure the donated food is
+            collected and delivered before its expiry time. Timely
+            coordination helps reduce food waste and supports people in need.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- =========================
+        FOOTER
+========================= -->
+
+<div th:replace="~{fragments/footer :: body}"></div>
+
+<!-- =========================
+        JAVASCRIPT
+========================= -->
+
+<script th:src="@{/js/food-images.js}"></script>
+
+</body>
+
+</html>

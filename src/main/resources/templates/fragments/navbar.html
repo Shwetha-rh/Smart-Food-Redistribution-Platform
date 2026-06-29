@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<body>
+
+<nav class="navbar" th:fragment="body">
+
+    <div class="nav-container">
+
+        <!-- Logo -->
+        <a th:href="@{/}" class="logo">
+
+            <div class="logo-circle">
+                🍱
+            </div>
+
+            <div class="logo-text">
+
+                <h2>Smart Food</h2>
+
+                <small>Redistribution Platform</small>
+
+            </div>
+
+        </a>
+<!-- Hamburger -->
+
+<div class="menu-toggle" id="menuToggle">
+
+    ☰
+
+</div>
+
+
+        <!-- Navigation -->
+
+        <ul class="nav-links">
+
+            <!-- Guest -->
+
+            <li sec:authorize="isAnonymous()">
+                <a th:href="@{/}">Home</a>
+            </li>
+
+            <li sec:authorize="isAnonymous()">
+                <a th:href="@{/about}">About</a>
+            </li>
+
+            <li sec:authorize="isAnonymous()">
+                <a th:href="@{/login}">Login</a>
+            </li>
+
+            <li sec:authorize="isAnonymous()">
+                <a class="register-btn"
+                   th:href="@{/register}">
+                    Register
+                </a>
+            </li>
+
+            <!-- Donor -->
+
+            <li sec:authorize="hasRole('DONOR')">
+                <a th:href="@{/donor-dashboard}">
+                    Dashboard
+                </a>
+            </li>
+
+            <li sec:authorize="hasRole('DONOR')">
+                <a th:href="@{/food}">
+                    Donate Food
+                </a>
+            </li>
+
+            <li sec:authorize="hasRole('DONOR')">
+                <a th:href="@{/my-donations}">
+                    My Donations
+                </a>
+            </li>
+
+            <!-- NGO -->
+
+            <li sec:authorize="hasRole('NGO')">
+                <a th:href="@{/ngo-dashboard}">
+                    Dashboard
+                </a>
+            </li>
+
+            <li sec:authorize="hasRole('NGO')">
+                <a th:href="@{/available-food}">
+                    Available Food
+                </a>
+            </li>
+
+            <li sec:authorize="hasRole('NGO')">
+                <a th:href="@{/my-claimed-food}">
+                    Claimed Food
+                </a>
+            </li>
+
+            <!-- Volunteer -->
+
+            <li sec:authorize="hasRole('VOLUNTEER')">
+                <a th:href="@{/volunteer-dashboard}">
+                    Dashboard
+                </a>
+            </li>
+
+            <!-- Admin -->
+
+            <li sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/admin-dashboard}">
+                    Dashboard
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Right Side -->
+
+        <div class="nav-right"
+             sec:authorize="isAuthenticated()">
+
+            <button class="notification"
+                    title="Notifications">
+
+                🔔
+
+            </button>
+
+            <div class="profile-dropdown">
+
+                <button class="profile-btn">
+
+                    <div class="profile-circle">
+
+                        👤
+
+                    </div>
+
+                    <span>
+
+                        My Account
+
+                    </span>
+
+                    ▼
+
+                </button>
+
+                <div class="dropdown-menu">
+
+                    <a href="#">
+
+                        👤 My Profile
+
+                    </a>
+
+                    <hr>
+
+                    <a th:href="@{/logout}">
+
+                        🚪 Logout
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+<script th:src="@{/js/navbar.js}"></script>
+</body>
+
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        My Donations | Smart Food
+
+    </title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/navbar.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/my-donations.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/footer.css}">
+
+</head>
+
+<body>
+
+<!-- =========================
+        NAVBAR
+========================= -->
+
+<div th:replace="~{fragments/navbar :: body}"></div>
+
+<!-- =========================
+        PAGE
+========================= -->
+
+<section class="my-donations">
+
+    <div class="page-header">
+
+        <span class="page-badge">
+
+            📦 Donation History
+
+        </span>
+
+        <h1>
+
+            My Donations
+
+        </h1>
+
+        <p>
+
+            Track all your donated food and monitor its
+            current delivery status.
+
+        </p>
+
+    </div>
+
+    <div class="donation-grid">
+
+        <div class="donation-card"
+
+             th:each="food : ${foods}">
+
+            <div class="donation-icon">
+
+                🍱
+
+            </div>
+
+            <h2 th:text="${food.foodTitle}">
+
+                Veg Biryani
+
+            </h2>
+
+            <p>
+
+                <strong>📍 Pickup:</strong>
+
+                <span th:text="${food.pickupAddress}">
+
+                    MG Road
+
+                </span>
+
+            </p>
+
+            <p>
+
+                <strong>🏙 City:</strong>
+
+                <span th:text="${food.city}">
+
+                    Bangalore
+
+                </span>
+
+            </p>
+
+            <p>
+
+                <strong>📅 Status:</strong>
+
+                <span class="status"
+
+                      th:text="${food.status}">
+
+                    AVAILABLE
+
+                </span>
+
+            </p>
+
+            <div class="status-badge">
+
+                <span th:text="${food.status}">
+
+                    AVAILABLE
+
+                </span>
+
+            </div>
+
+            <!-- =========================
+                    TRACKING DETAILS
+            ========================= -->
+
+            <div class="tracking-box">
+
+                <h3>
+
+                    🚚 Donation Tracking
+
+                </h3>
+
+                <p th:if="${food.claimedBy != null}">
+
+                    <strong>🏢 Claimed By:</strong>
+
+                    <span th:text="${food.claimedBy.fullName}">
+
+                        Helping Hands NGO
+
+                    </span>
+
+                </p>
+
+                <p th:if="${food.claimedAt != null}">
+
+                    <strong>🕒 Claimed At:</strong>
+
+                    <span th:text="${#temporals.format(food.claimedAt,'dd MMM yyyy hh:mm a')}">
+
+                    </span>
+
+                </p>
+
+                <p th:if="${food.volunteer != null}">
+
+                    <strong>🚚 Volunteer:</strong>
+
+                    <span th:text="${food.volunteer.fullName}">
+
+                    </span>
+
+                </p>
+
+                <p th:if="${food.volunteer != null}">
+
+                    <strong>📞 Phone:</strong>
+
+                    <span th:text="${food.volunteer.phoneNumber}">
+
+                    </span>
+
+                </p>
+
+                <!-- Progress Timeline -->
+
+                <div class="timeline">
+
+                    <div class="timeline-item active">
+
+                        ✅ Food Donated
+
+                    </div>
+
+                    <div class="timeline-item"
+
+                         th:classappend="${food.status.name() == 'CLAIMED' || food.status.name() == 'PICKED_UP' || food.status.name() == 'DELIVERED'} ? ' active'">
+
+                        🏢 NGO Claimed
+
+                    </div>
+                                        <div class="timeline-item"
+                         th:classappend="${food.volunteer != null} ? ' active'">
+
+                        🚚 Volunteer Assigned
+
+                    </div>
+
+                    <div class="timeline-item"
+                         th:classappend="${food.status.name() == 'PICKED_UP' || food.status.name() == 'DELIVERED'} ? ' active'">
+
+                        📦 Food Picked Up
+
+                    </div>
+
+                    <div class="timeline-item"
+                         th:classappend="${food.status.name() == 'DELIVERED'} ? ' active'">
+
+                        ❤️ Food Delivered
+
+                    </div>
+
+                </div>
+
+                <p th:if="${food.deliveredAt != null}">
+
+                    <strong>🎉 Delivered At:</strong>
+
+                    <span th:text="${#temporals.format(food.deliveredAt,'dd MMM yyyy hh:mm a')}">
+
+                    </span>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            DONATION SUMMARY
+    ========================= -->
+
+    <div class="summary-banner">
+
+        <h2>
+
+            ❤️ Thank You For Your Generosity
+
+        </h2>
+
+        <p>
+
+            Every donation you make helps reduce food waste and provides
+            nutritious meals to people in need. Your contributions are
+            creating a positive impact in the community.
+
+        </p>
+
+        <a th:href="@{/food}"
+
+           class="summary-btn">
+
+            🍛 Donate More Food
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- =========================
+        FOOTER
+========================= -->
+
+<div th:replace="~{fragments/footer :: body}"></div>
+
+<!-- =========================
+        JAVASCRIPT
+========================= -->
+
+<script th:src="@{/js/food-images.js}"></script>
+
+</body>
+
+</html>

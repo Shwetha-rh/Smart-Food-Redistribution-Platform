@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        My Claimed Food | Smart Food
+
+    </title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/navbar.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/my-claimed-food.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/footer.css}">
+
+</head>
+
+<body>
+
+<!-- =========================
+        NAVBAR
+========================= -->
+
+<div th:replace="~{fragments/navbar :: body}"></div>
+
+<!-- =========================
+        PAGE
+========================= -->
+
+<section class="claimed-section">
+
+    <div class="page-header">
+
+        <span class="page-badge">
+
+            📦 NGO Dashboard
+
+        </span>
+
+        <h1>
+
+            My Claimed Food
+
+        </h1>
+
+        <p>
+
+            Manage your claimed donations, assign volunteers,
+            and monitor delivery progress.
+
+        </p>
+
+    </div>
+
+    <div class="claimed-grid">
+
+        <div class="claimed-card"
+
+             th:each="food : ${foods}">
+
+            <div class="food-image-box">
+
+                <img
+
+                        class="food-image food-preview-image"
+
+                        th:attr="data-food=${food.foodTitle}"
+
+                        th:src="@{/images/default-food.jpg}"
+
+                        alt="Food">
+
+            </div>
+
+            <div class="food-content">
+
+                <div class="food-top">
+
+                    <h2 th:text="${food.foodTitle}">
+
+                        Veg Biryani
+
+                    </h2>
+
+                    <span class="status-badge"
+
+                          th:text="${food.status}">
+
+                        CLAIMED
+
+                    </span>
+
+                </div>
+
+                <p>
+
+                    <strong>👤 Donor:</strong>
+
+                    <span th:text="${food.donorName}">
+
+                        Shwetha
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    <strong>📞 Phone:</strong>
+
+                    <span th:text="${food.phoneNumber}">
+
+                        9876543210
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    <strong>📍 Pickup:</strong>
+
+                    <span th:text="${food.pickupAddress}">
+
+                        MG Road
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    <strong>⚖ Quantity:</strong>
+
+                    <span th:text="${food.quantityKg}">
+
+                        10
+
+                    </span>
+
+                    Kg
+
+                </p>
+
+                <p>
+
+                    <strong>🍽 Servings:</strong>
+
+                    <span th:text="${food.servings}">
+
+                        20
+
+                    </span>
+
+                </p>
+
+                <div class="food-actions">
+                                        <a th:href="@{/food-details/{id}(id=${food.id})}"
+
+                       class="details-btn">
+
+                        👁 View Details
+
+                    </a>
+
+                    <a th:if="${food.volunteer == null}"
+
+                       th:href="@{/food-details/{id}(id=${food.id})}"
+
+                       class="assign-btn">
+
+                        🚚 Assign Volunteer
+
+                    </a>
+
+                    <span th:if="${food.volunteer != null}"
+
+                          class="volunteer-assigned">
+
+                        ✅ Volunteer Assigned
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            EMPTY STATE
+    ========================= -->
+
+    <div class="empty-box"
+
+         th:if="${#lists.isEmpty(foods)}">
+
+        <div class="empty-icon">
+
+            📦
+
+        </div>
+
+        <h2>
+
+            No Claimed Food Yet
+
+        </h2>
+
+        <p>
+
+            You haven't claimed any food donations yet.
+            Browse available donations and start helping your community.
+
+        </p>
+
+        <a th:href="@{/available-food}"
+
+           class="browse-btn">
+
+            🍛 Browse Available Food
+
+        </a>
+
+    </div>
+
+    <!-- =========================
+            BOTTOM BANNER
+    ========================= -->
+
+    <div class="summary-banner">
+
+        <h2>
+
+            🤝 Together We Can Feed More Lives
+
+        </h2>
+
+        <p>
+
+            Every claimed donation brings us one step closer to reducing
+            food waste and ensuring nutritious meals reach people who need
+            them the most. Thank you for serving your community.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- =========================
+        FOOTER
+========================= -->
+
+<div th:replace="~{fragments/footer :: body}"></div>
+
+<!-- =========================
+        JAVASCRIPT
+========================= -->
+
+<script th:src="@{/js/food-images.js}"></script>
+
+</body>
+
+</html>

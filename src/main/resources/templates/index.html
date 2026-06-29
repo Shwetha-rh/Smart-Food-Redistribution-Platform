@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Smart Food Redistribution Platform
+
+    </title>
+
+    <!-- Global CSS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <!-- Navbar -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/navbar.css}">
+
+    <!-- Home -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/home.css}">
+
+    <!-- Footer -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/footer.css}">
+
+</head>
+
+<body>
+
+<!-- =========================
+        NAVBAR
+========================= -->
+
+<div th:replace="~{fragments/navbar :: body}"></div>
+
+<!-- =========================
+        HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <span class="hero-badge">
+
+            🌱 Together We Can End Food Waste
+
+        </span>
+
+        <h1>
+
+            Reduce Food
+
+            <span>
+
+                Waste
+
+            </span>
+
+            <br>
+
+            Feed More Lives
+
+        </h1>
+
+        <p>
+
+            Smart Food Redistribution Platform connects
+            food donors, NGOs and volunteers to redistribute
+            surplus food quickly, safely and efficiently.
+
+            Every meal donated brings hope to someone in need.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a th:href="@{/register}"
+
+               class="btn-main">
+
+                🚀 Join Now
+
+            </a>
+
+            <a th:href="@{/about}"
+
+               class="btn-outline">
+
+                Learn More
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <div class="hero-image-card">
+
+            <img
+
+                    id="heroImage"
+
+                    class="hero-food-image"
+
+                    src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg"
+
+                    alt="Healthy Food">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+        IMPACT
+========================= -->
+
+<section class="impact">
+
+    <div class="impact-title">
+
+        <small>
+
+            OUR IMPACT
+
+        </small>
+
+        <h2>
+
+            Creating Change Every Day
+
+        </h2>
+
+    </div>
+
+    <div class="impact-grid">
+
+        <div class="impact-card">
+
+            <div class="impact-icon">
+
+                🍱
+
+            </div>
+
+            <h3 th:text="${totalDonations}">
+
+                0
+
+            </h3>
+
+            <p>
+
+                Food Donations
+
+            </p>
+
+        </div>
+
+        <div class="impact-card">
+
+            <div class="impact-icon">
+
+                🤝
+
+            </div>
+
+            <h3 th:text="${totalNGOs}">
+
+                0
+
+            </h3>
+
+            <p>
+
+                NGO Partners
+
+            </p>
+
+        </div>
+
+        <div class="impact-card">
+
+            <div class="impact-icon">
+
+                🚚
+
+            </div>
+
+            <h3 th:text="${totalVolunteers}">
+
+                0
+
+            </h3>
+
+            <p>
+
+                Volunteers
+
+            </p>
+
+        </div>
+
+        <div class="impact-card">
+
+            <div class="impact-icon">
+
+                ❤️
+
+            </div>
+
+            <h3 th:text="${totalMeals}">
+
+                0
+
+            </h3>
+
+            <p>
+
+                Meals Delivered
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================
+        WHY CHOOSE US
+========================= -->
+
+<section class="features">
+
+    <div class="features-header">
+
+        <small>
+
+            WHY CHOOSE US
+
+        </small>
+
+        <h2>
+
+            Building a Hunger-Free Community
+
+        </h2>
+
+        <p>
+
+            Our platform connects food donors, NGOs and volunteers,
+            making food redistribution simple, transparent and fast.
+
+        </p>
+
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                🍛
+
+            </div>
+
+            <h3>
+
+                Donate Food
+
+            </h3>
+
+            <p>
+
+                Restaurants, hotels and individuals can donate surplus
+                food within minutes using a simple donation form.
+
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                🚚
+
+            </div>
+
+            <h3>
+
+                Quick Distribution
+
+            </h3>
+
+            <p>
+
+                NGOs instantly claim donations while volunteers
+                ensure timely pickup and delivery.
+
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                🌍
+
+            </div>
+
+            <h3>
+
+                Zero Food Waste
+
+            </h3>
+
+            <p>
+
+                Together we reduce food waste,
+                protect the environment and feed
+                people who need support.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+        HOW IT WORKS
+========================= -->
+
+<section class="features">
+
+    <div class="features-header">
+
+        <small>
+
+            HOW IT WORKS
+
+        </small>
+
+        <h2>
+
+            Three Simple Steps
+
+        </h2>
+
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                📝
+
+            </div>
+
+            <h3>
+
+                1. Donate
+
+            </h3>
+
+            <p>
+
+                Food donors upload details about surplus food,
+                quantity and pickup location.
+
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                🤝
+
+            </div>
+
+            <h3>
+
+                2. Claim
+
+            </h3>
+
+            <p>
+
+                NGOs browse available food and claim
+                donations that match their needs.
+
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                🚚
+
+            </div>
+
+            <h3>
+
+                3. Deliver
+
+            </h3>
+
+            <p>
+
+                Volunteers collect food from donors
+                and safely deliver it to beneficiaries.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+        CALL TO ACTION
+========================= -->
+
+<section class="cta-section">
+
+    <div class="cta-box">
+
+        <h2>
+
+            Be Part of the Change
+
+        </h2>
+
+        <p>
+
+            Join our mission to reduce food waste,
+            support NGOs and provide meals to
+            people who need them most.
+
+        </p>
+
+        <div class="cta-buttons">
+
+            <a th:href="@{/register}"
+
+               class="btn-main">
+
+                🚀 Get Started
+
+            </a>
+
+            <a th:href="@{/login}"
+
+               class="btn-outline">
+
+                Login
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================
+        FOOTER
+========================= -->
+
+<div th:replace="~{fragments/footer :: body}"></div>
+
+<!-- =========================
+        JAVASCRIPT
+========================= -->
+
+<script th:src="@{/js/home.js}"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const images = [
+
+        "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg",
+
+        "https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg",
+
+        "https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg",
+
+        "https://images.pexels.com/photos/674574/pexels-photo-674574.jpeg"
+
+    ];
+
+    let index = 0;
+
+    const heroImage = document.getElementById("heroImage");
+
+    if(heroImage){
+
+        setInterval(function(){
+
+            index = (index + 1) % images.length;
+
+            heroImage.style.opacity = "0";
+
+            setTimeout(function(){
+
+                heroImage.src = images[index];
+
+                heroImage.style.opacity = "1";
+
+            },400);
+
+        },4000);
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Dashboard | Smart Food</title>
+
+    <!-- Global CSS -->
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <!-- Navbar -->
+    <link rel="stylesheet"
+          th:href="@{/css/navbar.css}">
+
+    <!-- Dashboard -->
+    <link rel="stylesheet"
+          th:href="@{/css/donor-dashboard.css}">
+
+    <!-- Footer -->
+    <link rel="stylesheet"
+          th:href="@{/css/footer.css}">
+
+</head>
+
+<body>
+
+<!-- =========================
+        NAVBAR
+========================= -->
+
+<div th:replace="~{fragments/navbar :: body}"></div>
+
+<!-- =========================
+        DASHBOARD
+========================= -->
+
+<section class="dashboard-section">
+
+    <!-- =========================
+            HEADER
+    ========================= -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <span class="dashboard-badge">
+
+                🍱 Donor Portal
+
+            </span>
+
+            <h1>
+
+                Welcome,
+
+                <span th:text="${userName}">
+
+                    Donor
+
+                </span>
+
+                👋
+
+            </h1>
+
+            <p>
+
+                Thank you for helping reduce food waste.
+                Every donation you make brings hope to people in need.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            STATISTICS
+    ========================= -->
+
+    <div class="stats-grid">
+
+        <!-- Total Donations -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                🍱
+
+            </div>
+
+            <h2 th:text="${totalDonations}">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Total Donations
+
+            </p>
+
+        </div>
+
+        <!-- Meals Shared -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                ❤️
+
+            </div>
+
+            <h2 th:text="${totalMeals}">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Meals Shared
+
+            </p>
+
+        </div>
+
+        <!-- Available Donations -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                🟢
+
+            </div>
+
+            <h2 th:text="${available}">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Available Donations
+
+            </p>
+
+        </div>
+
+        <!-- Delivered -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                ✅
+
+            </div>
+
+            <h2 th:text="${delivered}">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Delivered Donations
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            QUICK ACTIONS
+    ========================= -->
+
+    <div class="dashboard-actions">
+
+        <!-- Donate Food -->
+
+        <div class="action-card">
+
+            <div class="action-image">
+
+                🍛
+
+            </div>
+
+            <h3>
+
+                Donate Food
+
+            </h3>
+
+            <p>
+
+                Share surplus food with nearby NGOs and help reduce food waste.
+
+            </p>
+
+            <a th:href="@{/food}"
+               class="dashboard-btn">
+
+                Donate Now
+
+            </a>
+
+        </div>
+
+        <!-- My Donations -->
+
+        <div class="action-card">
+
+            <div class="action-image">
+
+                📦
+
+            </div>
+
+            <h3>
+
+                My Donations
+
+            </h3>
+
+            <p>
+
+                View all your donations and monitor their current status.
+
+            </p>
+
+            <a th:href="@{/my-donations}"
+               class="dashboard-btn">
+
+                View Donations
+
+            </a>
+
+        </div>
+
+        <!-- About -->
+
+        <div class="action-card">
+
+            <div class="action-image">
+
+                🌍
+
+            </div>
+
+            <h3>
+
+                Our Mission
+
+            </h3>
+
+            <p>
+
+                Learn how Smart Food helps reduce food waste and feeds communities.
+
+            </p>
+
+            <a th:href="@{/about}"
+               class="dashboard-btn">
+
+                Learn More
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            MOTIVATION
+    ========================= -->
+
+    <div class="dashboard-banner">
+
+        <h2>
+
+            ❤️ Every Donation Creates Hope
+
+        </h2>
+
+        <p>
+
+            Thank you,
+
+            <strong th:text="${userName}">
+
+                Donor
+
+            </strong>
+
+            , for supporting the Smart Food Redistribution Platform.
+            Together we are building a hunger-free community.
+
+        </p>
+
+        <a th:href="@{/food}"
+           class="dashboard-btn">
+
+            Donate Another Meal
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- =========================
+        FOOTER
+========================= -->
+
+<div th:replace="~{fragments/footer :: body}"></div>
+
+</body>
+
+</html>

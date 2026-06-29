@@ -1,0 +1,420 @@
+/* ==================================================
+                    ABOUT PAGE
+================================================== */
+
+/* =========================
+        HERO
+========================= */
+
+.about-hero{
+
+    width:90%;
+    max-width:1200px;
+
+    margin:60px auto;
+
+    text-align:center;
+
+}
+
+.hero-badge{
+
+    display:inline-block;
+
+    background:#E8F5E9;
+
+    color:#2E7D32;
+
+    padding:10px 20px;
+
+    border-radius:30px;
+
+    font-weight:600;
+
+    margin-bottom:20px;
+
+}
+
+.about-hero h1{
+
+    font-size:52px;
+
+    color:#2E7D32;
+
+    margin-bottom:20px;
+
+}
+
+.about-hero h1 span{
+
+    color:#43A047;
+
+}
+
+.about-hero p{
+
+    max-width:850px;
+
+    margin:auto;
+
+    color:#666;
+
+    font-size:18px;
+
+    line-height:1.9;
+
+}
+
+/* =========================
+        ABOUT SECTION
+========================= */
+
+.about-section{
+
+    width:90%;
+
+    max-width:1450px;
+
+    margin:60px auto;
+
+}
+
+.about-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+.about-card{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.about-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.about-icon{
+
+    width:90px;
+
+    height:90px;
+
+    margin:auto;
+
+    margin-bottom:25px;
+
+    border-radius:50%;
+
+    background:#E8F5E9;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:40px;
+
+}
+
+.about-card h2{
+
+    color:#2E7D32;
+
+    margin-bottom:15px;
+
+}
+
+.about-card p{
+
+    color:#666;
+
+    line-height:1.8;
+
+}
+
+/* =========================
+        FEATURES
+========================= */
+
+.features-section{
+
+    margin-top:70px;
+
+}
+
+.features-section h2{
+
+    text-align:center;
+
+    color:#2E7D32;
+
+    margin-bottom:40px;
+
+    font-size:36px;
+
+}
+
+.features-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+
+}
+
+.feature-box{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+    font-size:40px;
+
+}
+
+.feature-box:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.feature-box h3{
+
+    margin:20px 0 12px;
+
+    color:#2E7D32;
+
+    font-size:22px;
+
+}
+
+.feature-box p{
+
+    color:#666;
+
+    line-height:1.7;
+
+    font-size:15px;
+
+}
+
+/* =========================
+        STATISTICS
+========================= */
+
+.stats-section{
+
+    width:90%;
+
+    max-width:1450px;
+
+    margin:70px auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+}
+
+.stat-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.stat-card h2{
+
+    font-size:42px;
+
+    color:#2E7D32;
+
+    margin-bottom:10px;
+
+}
+
+.stat-card p{
+
+    color:#666;
+
+    font-size:17px;
+
+}
+
+/* =========================
+        CTA
+========================= */
+
+.about-cta{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:70px auto;
+
+    background:linear-gradient(135deg,#2E7D32,#43A047);
+
+    border-radius:25px;
+
+    color:white;
+
+    text-align:center;
+
+    padding:70px 50px;
+
+}
+
+.about-cta h2{
+
+    font-size:40px;
+
+    margin-bottom:20px;
+
+}
+
+.about-cta p{
+
+    max-width:750px;
+
+    margin:auto;
+
+    line-height:1.9;
+
+    margin-bottom:35px;
+
+}
+
+.cta-btn{
+
+    display:inline-block;
+
+    background:white;
+
+    color:#2E7D32;
+
+    padding:16px 34px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    font-weight:700;
+
+    transition:.3s;
+
+}
+
+.cta-btn:hover{
+
+    background:#FFF8E1;
+
+    transform:translateY(-3px);
+
+}
+
+/* =========================
+        RESPONSIVE
+========================= */
+
+@media(max-width:992px){
+
+.about-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.features-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.stats-section{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:768px){
+
+.about-hero h1{
+
+font-size:36px;
+
+}
+
+.features-section h2{
+
+font-size:28px;
+
+}
+
+.stats-section{
+
+grid-template-columns:1fr;
+
+}
+
+.about-cta{
+
+padding:40px 25px;
+
+}
+
+.about-cta h2{
+
+font-size:28px;
+
+}
+
+}

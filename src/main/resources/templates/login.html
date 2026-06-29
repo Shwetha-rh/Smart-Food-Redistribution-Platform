@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Login | Smart Food
+
+    </title>
+
+    <!-- Global CSS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <!-- Login CSS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/login.css}">
+
+</head>
+
+<body class="login-page">
+
+<div class="login-container">
+
+    <!-- =========================
+            LEFT PANEL
+    ========================= -->
+
+    <div class="login-left">
+
+        <div class="login-image-box">
+
+            <img
+
+                    id="loginImage"
+
+                    class="login-image"
+
+                    th:src="@{/images/loading.gif}"
+
+                    alt="Healthy Food">
+
+        </div>
+
+        <div class="login-overlay">
+
+            <span class="login-badge">
+
+                🌿 Welcome to Smart Food
+
+            </span>
+
+            <h1>
+
+                Together We Can
+
+                <br>
+
+                Reduce Food Waste
+
+            </h1>
+
+            <p>
+
+                Join restaurants, NGOs and volunteers
+                working together to redistribute surplus
+                food and help thousands of people.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            RIGHT PANEL
+    ========================= -->
+
+    <div class="login-right">
+
+        <div class="login-header">
+
+            <h2>
+
+                Welcome Back 👋
+
+            </h2>
+
+            <p>
+
+                Sign in to continue
+
+            </p>
+
+        </div>
+
+        <!-- =========================
+                ALERTS
+        ========================= -->
+
+        <div th:if="${param.registered}"
+             class="alert-success">
+
+            🎉 Registration completed successfully.
+            Please login.
+
+        </div>
+
+        <div th:if="${param.error}"
+             class="alert-danger">
+
+            ❌ Invalid email or password.
+
+        </div>
+
+        <div th:if="${param.logout}"
+             class="alert-success">
+
+            ✅ Logged out successfully.
+
+        </div>
+
+        <!-- =========================
+                FORM
+        ========================= -->
+
+        <form
+
+                th:action="@{/login}"
+
+                method="post">
+
+            <label>
+
+                Email Address
+
+            </label>
+
+            <input
+
+                    type="email"
+
+                    name="email"
+
+                    class="form-control"
+
+                    placeholder="Enter your email"
+
+                    required>
+
+            <label>
+
+                Password
+
+            </label>
+
+            <div class="password-box">
+
+                <input
+
+                        type="password"
+
+                        id="password"
+
+                        name="password"
+
+                        class="form-control"
+
+                        placeholder="Enter your password"
+
+                        required>
+
+                <span
+
+                        class="toggle-password"
+
+                        onclick="togglePassword()">
+
+                    👁
+
+                </span>
+
+            </div>
+                        <button
+
+                    class="login-btn"
+
+                    type="submit">
+
+                🔐 Login
+
+            </button>
+
+        </form>
+
+        <!-- =========================
+                REGISTER
+        ========================= -->
+
+        <div class="register-link">
+
+            <p>
+
+                Don't have an account?
+
+                <a th:href="@{/register}">
+
+                    Register Now
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+        IMAGE LOADER
+========================= -->
+
+<script th:src="@{/js/image-loader.js}"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+    loadPexelsImage("loginImage","healthy food");
+
+});
+
+function togglePassword(){
+
+    const password=document.getElementById("password");
+
+    if(password.type==="password"){
+
+        password.type="text";
+
+    }else{
+
+        password.type="password";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

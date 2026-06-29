@@ -1,0 +1,674 @@
+/* ==================================================
+                    NAVBAR
+================================================== */
+
+.navbar{
+
+    position:sticky;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    z-index:999;
+
+    background:linear-gradient(90deg,#1B5E20,#2E7D32);
+
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+
+}
+
+.nav-container{
+
+    width:92%;
+
+    max-width:1450px;
+
+    margin:auto;
+
+    height:80px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+/* ==========================
+            LOGO
+========================== */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    color:#fff;
+
+    gap:15px;
+
+}
+
+.logo-circle{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    color:#2E7D32;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.logo:hover .logo-circle{
+
+    transform:rotate(15deg) scale(1.08);
+
+}
+
+.logo-text h2{
+
+    margin:0;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:#fff;
+
+}
+
+.logo-text span{
+
+    color:#E8F5E9;
+
+    font-size:13px;
+
+    letter-spacing:.5px;
+
+}
+
+/* ==========================
+            MENU
+========================== */
+
+.nav-links{
+
+    display:flex;
+
+    align-items:center;
+
+    list-style:none;
+
+    gap:35px;
+
+    margin:0;
+
+    padding:0;
+
+}
+
+.nav-links li{
+
+    list-style:none;
+
+}
+
+.nav-links a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:16px;
+
+    font-weight:500;
+
+    transition:.3s;
+
+    position:relative;
+
+}
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:-8px;
+
+    left:0;
+
+    width:0;
+
+    height:2px;
+
+    background:white;
+
+    transition:.3s;
+
+}
+
+.nav-links a:hover::after{
+
+    width:100%;
+
+}
+
+.nav-links a:hover{
+
+    color:#FFF176;
+
+}
+
+/* ==========================
+        REGISTER BUTTON
+========================== */
+
+.register-btn{
+
+    background:#FFC107;
+
+    color:#222 !important;
+
+    padding:12px 22px;
+
+    border-radius:10px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.register-btn:hover{
+
+    background:#FFD54F;
+
+    transform:translateY(-2px);
+
+}
+
+.register-btn::after{
+
+    display:none;
+
+}
+/* ==========================
+        RIGHT SIDE
+========================== */
+
+.nav-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+/* ==========================
+        NOTIFICATION
+========================== */
+
+.notification{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.15);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.notification:hover{
+
+    background:white;
+
+    color:#2E7D32;
+
+    transform:translateY(-3px);
+
+}
+
+/* ==========================
+        PROFILE
+========================== */
+
+.profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    background:rgba(255,255,255,.12);
+
+    padding:8px 14px;
+
+    border-radius:50px;
+
+    transition:.3s;
+
+    cursor:pointer;
+
+}
+
+.profile:hover{
+
+    background:rgba(255,255,255,.22);
+
+}
+
+.profile-circle{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    background:white;
+
+    color:#2E7D32;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+}
+
+.profile-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.profile-info small{
+
+    color:#E8F5E9;
+
+    font-size:11px;
+
+}
+
+.profile-info strong{
+
+    color:white;
+
+    font-size:14px;
+
+}
+
+/* ==========================
+        LOGOUT
+========================== */
+
+.logout-btn{
+
+    background:white;
+
+    color:#2E7D32;
+
+    padding:12px 24px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.logout-btn:hover{
+
+    background:#FFC107;
+
+    color:#222;
+
+    transform:translateY(-2px);
+
+}
+
+/* ==========================
+        RESPONSIVE
+========================== */
+
+@media(max-width:1100px){
+
+.nav-links{
+
+    gap:18px;
+
+}
+
+.logo-text span{
+
+    display:none;
+
+}
+
+}
+
+@media(max-width:900px){
+
+.nav-container{
+
+    flex-wrap:wrap;
+
+    height:auto;
+
+    padding:18px 0;
+
+}
+
+.nav-links{
+
+    width:100%;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    margin-top:18px;
+
+    gap:15px;
+
+}
+
+.nav-right{
+
+    width:100%;
+
+    justify-content:center;
+
+    margin-top:18px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.logo-text h2{
+
+    font-size:20px;
+
+}
+
+.logo-circle{
+
+    width:48px;
+
+    height:48px;
+
+    font-size:24px;
+
+}
+
+.nav-links{
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.nav-right{
+
+    flex-direction:column;
+
+}
+
+.logout-btn{
+
+    width:100%;
+
+    text-align:center;
+
+}
+
+}
+/* =======================================
+        PROFILE DROPDOWN
+======================================= */
+
+.profile-dropdown{
+
+    position:relative;
+
+}
+
+.profile-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    background:rgba(255,255,255,.15);
+
+    border:none;
+
+    color:white;
+
+    padding:8px 15px;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.profile-btn:hover{
+
+    background:rgba(255,255,255,.25);
+
+}
+
+.dropdown-menu{
+
+    position:absolute;
+
+    top:70px;
+
+    right:0;
+
+    width:220px;
+
+    background:white;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(15px);
+
+    transition:.35s;
+
+    z-index:999;
+
+}
+
+.profile-dropdown:hover .dropdown-menu{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+
+.dropdown-menu a{
+
+    display:block;
+
+    padding:16px 20px;
+
+    text-decoration:none;
+
+    color:#333;
+
+    transition:.25s;
+
+}
+
+.dropdown-menu a:hover{
+
+    background:#F3F8F4;
+
+    color:#2E7D32;
+
+}
+
+.dropdown-menu hr{
+
+    margin:0;
+
+    border:0;
+
+    border-top:1px solid #eee;
+
+}
+/* =====================================
+        MOBILE HAMBURGER MENU
+===================================== */
+
+.menu-toggle{
+
+    display:none;
+
+    font-size:30px;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+
+/* Mobile */
+
+@media(max-width:900px){
+
+.menu-toggle{
+
+display:block;
+
+}
+
+.nav-container{
+
+position:relative;
+
+}
+
+.nav-links{
+
+display:none;
+
+flex-direction:column;
+
+position:absolute;
+
+top:80px;
+
+left:0;
+
+width:100%;
+
+background:#2E7D32;
+
+padding:20px 0;
+
+box-shadow:0 15px 30px rgba(0,0,0,.15);
+
+z-index:999;
+
+}
+
+.nav-links.active{
+
+display:flex;
+
+}
+
+.nav-links li{
+
+width:100%;
+
+text-align:center;
+
+padding:10px 0;
+
+}
+
+.nav-right{
+
+display:none;
+
+}
+
+}

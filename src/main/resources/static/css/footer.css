@@ -1,0 +1,253 @@
+/* ==================================================
+                    FOOTER
+================================================== */
+
+.footer{
+
+    background:#1B5E20;
+
+    color:#fff;
+
+    margin-top:80px;
+
+}
+
+.footer-container{
+
+    width:90%;
+
+    max-width:1400px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr 1fr 1fr;
+
+    gap:50px;
+
+    padding:70px 0 40px;
+
+}
+
+/* ==========================
+            LOGO
+========================== */
+
+.footer-logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:20px;
+
+}
+
+.footer-logo-icon{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    color:#2E7D32;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:30px;
+
+}
+
+.footer-logo h2{
+
+    font-size:26px;
+
+    margin:0;
+
+}
+
+.footer-logo small{
+
+    color:#C8E6C9;
+
+    font-size:13px;
+
+}
+
+/* ==========================
+        ABOUT
+========================== */
+
+.footer-about{
+
+    color:#E8F5E9;
+
+    line-height:1.9;
+
+    margin-bottom:25px;
+
+}
+
+/* ==========================
+        SOCIAL
+========================== */
+
+.footer-social{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+.footer-social a{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.15);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    font-size:20px;
+
+    transition:.3s;
+
+}
+
+.footer-social a:hover{
+
+    background:#FFC107;
+
+    transform:translateY(-5px);
+
+}
+
+/* ==========================
+        COLUMNS
+========================== */
+
+.footer-column h3{
+
+    margin-bottom:25px;
+
+    font-size:20px;
+
+    color:#FFF176;
+
+}
+
+.footer-column ul{
+
+    list-style:none;
+
+    padding:0;
+
+}
+
+.footer-column li{
+
+    margin-bottom:14px;
+
+}
+
+.footer-column a{
+
+    text-decoration:none;
+
+    color:#E8F5E9;
+
+    transition:.3s;
+
+}
+
+.footer-column a:hover{
+
+    color:#FFC107;
+
+    padding-left:6px;
+
+}
+
+.footer-column p{
+
+    color:#E8F5E9;
+
+    margin-bottom:15px;
+
+}
+
+/* ==========================
+        COPYRIGHT
+========================== */
+
+.footer-bottom{
+
+    border-top:1px solid rgba(255,255,255,.15);
+
+    text-align:center;
+
+    padding:20px;
+
+    color:#C8E6C9;
+
+    font-size:14px;
+
+}
+
+/* ==========================
+        RESPONSIVE
+========================== */
+
+@media(max-width:992px){
+
+.footer-container{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:768px){
+
+.footer-container{
+
+grid-template-columns:1fr;
+
+text-align:center;
+
+}
+
+.footer-logo{
+
+justify-content:center;
+
+}
+
+.footer-social{
+
+justify-content:center;
+
+}
+
+}

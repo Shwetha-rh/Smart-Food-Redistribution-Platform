@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Register | Smart Food
+
+    </title>
+
+    <!-- Global CSS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <!-- Register CSS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/register.css}">
+
+</head>
+
+<body class="register-page">
+
+<div class="register-container">
+
+    <!-- =========================
+            LEFT PANEL
+    ========================= -->
+
+    <div class="register-left">
+
+        <div class="register-image-box">
+
+            <img
+
+                    id="registerImage"
+
+                    class="register-image"
+
+                    th:src="@{/images/loading.gif}"
+
+                    alt="Food Donation">
+
+        </div>
+
+        <div class="register-overlay">
+
+            <span class="register-badge">
+
+                🌿 Become a Food Hero
+
+            </span>
+
+            <h1>
+
+                Join Smart Food
+
+            </h1>
+
+            <p>
+
+                Become a donor, NGO or volunteer and help
+                reduce food waste while feeding people in need.
+
+                Together we can build a hunger-free community.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            RIGHT PANEL
+    ========================= -->
+
+    <div class="register-right">
+
+        <div class="register-header">
+
+            <h2>
+
+                Create Account 🚀
+
+            </h2>
+
+            <p>
+
+                Fill in your details to get started
+
+            </p>
+
+        </div>
+
+        <!-- =========================
+                ALERTS
+        ========================= -->
+
+        <div th:if="${success}"
+
+             class="alert-success">
+
+            <span th:text="${success}"></span>
+
+        </div>
+
+        <div th:if="${error}"
+
+             class="alert-danger">
+
+            <span th:text="${error}"></span>
+
+        </div>
+
+        <!-- =========================
+                FORM
+        ========================= -->
+
+        <form
+
+                th:action="@{/register}"
+
+                th:object="${registerRequest}"
+
+                method="post">
+
+            <label>
+
+                Full Name
+
+            </label>
+
+            <input
+
+                    class="form-control"
+
+                    type="text"
+
+                    th:field="*{fullName}"
+
+                    placeholder="Enter your full name"
+
+                    required>
+
+            <label>
+
+                Email Address
+
+            </label>
+
+            <input
+
+                    class="form-control"
+
+                    type="email"
+
+                    th:field="*{email}"
+
+                    placeholder="Enter your email"
+
+                    required>
+
+            <label>
+
+                Phone Number
+
+            </label>
+
+            <input
+
+                    class="form-control"
+
+                    type="text"
+
+                    th:field="*{phoneNumber}"
+
+                    placeholder="Enter your phone number"
+
+                    required>
+
+            <label>
+
+                Password
+
+            </label>
+
+            <div class="password-box">
+
+                <input
+
+                        id="password"
+
+                        class="form-control"
+
+                        type="password"
+
+                        th:field="*{password}"
+
+                        placeholder="Create a strong password"
+
+                        required>
+
+                <span
+
+                        class="toggle-password"
+
+                        onclick="togglePassword()">
+
+                    👁
+
+                </span>
+
+            </div>
+                        <label>
+
+                Register As
+
+            </label>
+
+            <select
+
+                    class="form-control"
+
+                    th:field="*{role}"
+
+                    required>
+
+                <option value="">
+
+                    Select Your Role
+
+                </option>
+
+                <option value="DONOR">
+
+                    🍱 Food Donor
+
+                </option>
+
+                <option value="NGO">
+
+                    🏢 NGO
+
+                </option>
+
+                <option value="VOLUNTEER">
+
+                    🚚 Volunteer
+
+                </option>
+
+            </select>
+
+            <button
+
+                    class="register-btn"
+
+                    type="submit">
+
+                🚀 Create Account
+
+            </button>
+
+        </form>
+
+        <!-- =========================
+                LOGIN LINK
+        ========================= -->
+
+        <div class="login-link">
+
+            <p>
+
+                Already have an account?
+
+                <a th:href="@{/login}">
+
+                    Login Here
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+        IMAGE LOADER
+========================= -->
+
+<script th:src="@{/js/image-loader.js}"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+    loadPexelsImage("registerImage","healthy food");
+
+});
+
+function togglePassword(){
+
+    const password=document.getElementById("password");
+
+    if(password.type==="password"){
+
+        password.type="text";
+
+    }else{
+
+        password.type="password";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

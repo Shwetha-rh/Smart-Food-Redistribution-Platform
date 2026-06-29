@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Smart Food</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/navbar.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-dashboard.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/footer.css}">
+
+</head>
+
+<body>
+
+<!-- =========================
+        NAVBAR
+========================= -->
+
+<div th:replace="~{fragments/navbar :: body}"></div>
+
+<!-- =========================
+        DASHBOARD
+========================= -->
+
+<section class="admin-dashboard">
+
+    <div class="admin-header">
+
+        <div>
+
+            <h1>
+
+                👨‍💼 Admin Dashboard
+
+            </h1>
+
+            <p>
+
+                Welcome to the Smart Food Administration Panel
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            STATISTICS
+    ========================= -->
+
+    <div class="admin-stats">
+
+        <div class="admin-card">
+
+            <div class="admin-icon">
+
+                👥
+
+            </div>
+
+            <h2 th:text="${totalUsers}">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Total Users
+
+            </p>
+
+        </div>
+
+        <div class="admin-card">
+
+            <div class="admin-icon">
+
+                🍱
+
+            </div>
+
+            <h2 th:text="${totalDonations}">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Total Donations
+
+            </p>
+
+        </div>
+
+        <div class="admin-card">
+
+            <div class="admin-icon">
+
+                🟢
+
+            </div>
+
+            <h2 th:text="${availableFood}">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Available Food
+
+            </p>
+
+        </div>
+                <div class="admin-card">
+
+            <div class="admin-icon">
+
+                📦
+
+            </div>
+
+            <h2 th:text="${claimedFood}">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Claimed Food
+
+            </p>
+
+        </div>
+
+        <div class="admin-card">
+
+            <div class="admin-icon">
+
+                🚚
+
+            </div>
+
+            <h2 th:text="${pickedUpFood}">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Picked Up
+
+            </p>
+
+        </div>
+
+        <div class="admin-card">
+
+            <div class="admin-icon">
+
+                ✅
+
+            </div>
+
+            <h2 th:text="${deliveredFood}">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Delivered
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            QUICK ACTIONS
+    ========================= -->
+
+    <div class="admin-actions">
+
+        <div class="action-card">
+
+            <div class="action-icon">
+
+                👥
+
+            </div>
+
+            <h3>
+
+                Manage Users
+
+            </h3>
+
+            <p>
+
+                View and manage donors, NGOs and volunteers.
+
+            </p>
+
+        </div>
+
+        <div class="action-card">
+
+            <div class="action-icon">
+
+                🍛
+
+            </div>
+
+            <h3>
+
+                Food Management
+
+            </h3>
+
+            <p>
+
+                Monitor all food donations and delivery status.
+
+            </p>
+
+        </div>
+
+        <div class="action-card">
+
+            <div class="action-icon">
+
+                📊
+
+            </div>
+
+            <h3>
+
+                Reports
+
+            </h3>
+
+            <p>
+
+                View platform analytics and donation reports.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+        FOOTER
+========================= -->
+
+<div th:replace="~{fragments/footer :: body}"></div>
+
+</body>
+
+</html>

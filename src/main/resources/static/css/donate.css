@@ -1,0 +1,462 @@
+/* ==================================================
+                DONATE FOOD PAGE
+================================================== */
+
+.donate-container{
+
+    width:90%;
+    max-width:1450px;
+    margin:50px auto;
+
+    display:grid;
+    grid-template-columns:1.4fr .9fr;
+    gap:35px;
+    align-items:start;
+
+}
+
+/* =========================
+        LEFT SIDE
+========================= */
+
+.donate-left{
+
+    background:white;
+    border-radius:22px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+.form-badge{
+
+    display:inline-block;
+
+    background:#E8F5E9;
+
+    color:#2E7D32;
+
+    padding:10px 18px;
+
+    border-radius:30px;
+
+    font-weight:600;
+
+    margin-bottom:18px;
+
+}
+
+.form-header h1{
+
+    color:#2E7D32;
+
+    font-size:40px;
+
+    margin-bottom:10px;
+
+}
+
+.form-header p{
+
+    color:#666;
+
+    line-height:1.8;
+
+    margin-bottom:35px;
+
+}
+
+/* ========================= */
+
+.form-row{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:20px;
+
+}
+
+label{
+
+    display:block;
+
+    margin-top:18px;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+    color:#333;
+
+}
+
+.form-control{
+
+    width:100%;
+
+    padding:15px;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.form-control:focus{
+
+    outline:none;
+
+    border-color:#2E7D32;
+
+    box-shadow:0 0 8px rgba(46,125,50,.15);
+
+}
+
+textarea.form-control{
+
+    resize:vertical;
+
+    min-height:120px;
+
+}
+
+.donate-btn{
+
+    width:100%;
+
+    margin-top:30px;
+
+    border:none;
+
+    padding:16px;
+
+    border-radius:12px;
+
+    background:#2E7D32;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.donate-btn:hover{
+
+    background:#1B5E20;
+
+    transform:translateY(-2px);
+
+}
+
+/* =========================
+        RIGHT SIDE
+========================= */
+
+.preview-card{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:30px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+    position:sticky;
+
+    top:110px;
+
+}
+
+.preview-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:25px;
+
+}
+
+.preview-header h2{
+
+    color:#2E7D32;
+
+    margin-bottom:5px;
+
+}
+
+.preview-header p{
+
+    color:#777;
+
+}
+
+.preview-icon{
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    background:#E8F5E9;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:30px;
+
+}
+
+/* ========================= */
+
+.image-container{
+
+    margin-bottom:25px;
+
+}
+
+.preview-image{
+
+    width:100%;
+
+    height:260px;
+
+    object-fit:cover;
+
+    border-radius:18px;
+
+}
+
+.food-name{
+
+    color:#2E7D32;
+
+    text-align:center;
+
+    margin-bottom:12px;
+
+}
+
+.food-description{
+
+    text-align:center;
+
+    color:#666;
+
+    margin-bottom:25px;
+
+    line-height:1.7;
+
+}
+
+/* ========================= */
+
+.info-box{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:14px 18px;
+
+    margin-bottom:12px;
+
+    border-radius:12px;
+
+    background:#F7F7F7;
+
+}
+
+.info-box span{
+
+    color:#666;
+
+}
+
+.info-box strong{
+
+    color:#2E7D32;
+
+}
+
+/* ========================= */
+
+.status-box{
+
+    margin-top:30px;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    background:#E8F5E9;
+
+    text-align:center;
+
+}
+
+.status-box h3{
+
+    color:#2E7D32;
+
+    margin-bottom:10px;
+
+}
+
+.status-box p{
+
+    color:#555;
+
+    line-height:1.7;
+
+}
+
+/* =========================
+        RESPONSIVE
+========================= */
+
+@media(max-width:992px){
+
+.donate-container{
+
+grid-template-columns:1fr;
+
+}
+
+.form-row{
+
+grid-template-columns:1fr;
+
+}
+
+.preview-card{
+
+position:static;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.donate-left{
+
+padding:25px;
+
+}
+
+.form-header h1{
+
+font-size:30px;
+
+}
+
+.preview-card{
+
+padding:20px;
+
+}
+
+.preview-image{
+
+height:220px;
+
+}
+
+}
+/* =============================
+        LIVE LOCATION
+============================= */
+
+.location-box{
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.location-box input{
+
+    flex:1;
+
+}
+
+.location-btn{
+
+    background:#2E7D32;
+
+    color:#fff;
+
+    border:none;
+
+    padding:12px 18px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.location-btn:hover{
+
+    background:#1B5E20;
+
+}
+
+.location-status{
+
+    margin-top:10px;
+
+    margin-bottom:20px;
+
+    color:#2E7D32;
+
+    font-weight:600;
+
+}
+
+@media(max-width:768px){
+
+.location-box{
+
+flex-direction:column;
+
+}
+
+.location-btn{
+
+width:100%;
+
+}
+
+}

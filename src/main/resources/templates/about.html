@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        About | Smart Food
+
+    </title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/navbar.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/about.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/footer.css}">
+
+</head>
+
+<body>
+
+<!-- =========================
+        NAVBAR
+========================= -->
+
+<div th:replace="~{fragments/navbar :: body}"></div>
+
+<!-- =========================
+        HERO
+========================= -->
+
+<section class="about-hero">
+
+    <span class="hero-badge">
+
+        🌍 About Smart Food
+
+    </span>
+
+    <h1>
+
+        Reducing Food Waste,
+
+        <span>Feeding Lives</span>
+
+    </h1>
+
+    <p>
+
+        Smart Food Redistribution Platform connects food donors,
+        NGOs and volunteers through one intelligent platform
+        to ensure surplus food reaches people in need safely
+        and quickly.
+
+    </p>
+
+</section>
+
+<!-- =========================
+        MISSION
+========================= -->
+
+<section class="about-section">
+
+    <div class="about-grid">
+
+        <div class="about-card">
+
+            <div class="about-icon">
+
+                🎯
+
+            </div>
+
+            <h2>
+
+                Our Mission
+
+            </h2>
+
+            <p>
+
+                Reduce food wastage by creating a smart platform
+                where surplus food can be donated and distributed
+                efficiently.
+
+            </p>
+
+        </div>
+
+        <div class="about-card">
+
+            <div class="about-icon">
+
+                🤝
+
+            </div>
+
+            <h2>
+
+                Our Vision
+
+            </h2>
+
+            <p>
+
+                Build a hunger-free society where every extra meal
+                reaches someone who truly needs it.
+
+            </p>
+
+        </div>
+
+        <div class="about-card">
+
+            <div class="about-icon">
+
+                🚚
+
+            </div>
+
+            <h2>
+
+                How It Works
+
+            </h2>
+
+            <p>
+
+                Donors upload food, NGOs claim it, volunteers
+                deliver it and every donation is tracked.
+
+            </p>
+
+        </div>
+
+    </div>
+            <!-- =========================
+                FEATURES
+        ========================= -->
+
+        <div class="features-section">
+
+            <h2>
+
+                ✨ Platform Features
+
+            </h2>
+
+            <div class="features-grid">
+
+                <div class="feature-box">
+
+                    🍛
+
+                    <h3>Food Donation</h3>
+
+                    <p>
+
+                        Donors can quickly register and donate
+                        surplus food through an easy online form.
+
+                    </p>
+
+                </div>
+
+                <div class="feature-box">
+
+                    🏢
+
+                    <h3>NGO Claiming</h3>
+
+                    <p>
+
+                        NGOs can browse available food donations
+                        and instantly claim them.
+
+                    </p>
+
+                </div>
+
+                <div class="feature-box">
+
+                    🚚
+
+                    <h3>Volunteer Delivery</h3>
+
+                    <p>
+
+                        Volunteers collect and safely deliver food
+                        before expiry.
+
+                    </p>
+
+                </div>
+
+                <div class="feature-box">
+
+                    📍
+
+                    <h3>Live Tracking</h3>
+
+                    <p>
+
+                        Pickup location and donation status are
+                        tracked throughout the process.
+
+                    </p>
+
+                </div>
+
+                <div class="feature-box">
+
+                    🔒
+
+                    <h3>Secure Login</h3>
+
+                    <p>
+
+                        Separate secure dashboards for Donors,
+                        NGOs, Volunteers and Admin.
+
+                    </p>
+
+                </div>
+
+                <div class="feature-box">
+
+                    🌍
+
+                    <h3>Reduce Food Waste</h3>
+
+                    <p>
+
+                        Every successful donation helps protect
+                        the environment and feed more people.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+</section>
+
+<!-- =========================
+        STATISTICS
+========================= -->
+
+<section class="stats-section">
+
+    <div class="stat-card">
+
+        <h2>
+
+            500+
+
+        </h2>
+
+        <p>
+
+            Food Donations
+
+        </p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>
+
+            120+
+
+        </h2>
+
+        <p>
+
+            NGOs
+
+        </p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>
+
+            300+
+
+        </h2>
+
+        <p>
+
+            Volunteers
+
+        </p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>
+
+            10,000+
+
+        </h2>
+
+        <p>
+
+            Meals Served
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- =========================
+        CALL TO ACTION
+========================= -->
+
+<section class="about-cta">
+
+    <h2>
+
+        ❤️ Together We Can End Food Waste
+
+    </h2>
+
+    <p>
+
+        Join Smart Food today as a Donor, NGO or Volunteer and
+        become part of a community working towards a hunger-free
+        future.
+
+    </p>
+
+    <a th:href="@{/register}"
+
+       class="cta-btn">
+
+        🚀 Join Smart Food
+
+    </a>
+
+</section>
+
+<!-- =========================
+        FOOTER
+========================= -->
+
+<div th:replace="~{fragments/footer :: body}"></div>
+
+</body>
+
+</html>

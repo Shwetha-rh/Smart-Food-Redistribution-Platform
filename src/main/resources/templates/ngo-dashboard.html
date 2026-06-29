@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NGO Dashboard | Smart Food</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/navbar.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/ngo-dashboard.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/footer.css}">
+
+</head>
+
+<body>
+
+<!-- =========================
+        NAVBAR
+========================= -->
+
+<div th:replace="~{fragments/navbar :: body}"></div>
+
+<!-- =========================
+        DASHBOARD
+========================= -->
+
+<section class="ngo-dashboard">
+
+    <!-- =========================
+            HEADER
+    ========================= -->
+
+    <div class="dashboard-header">
+
+        <span class="dashboard-badge">
+
+            🏢 NGO Portal
+
+        </span>
+
+        <h1>
+
+            Welcome NGO 👋
+
+        </h1>
+
+        <p>
+
+            Manage food donations, claim available food
+            and distribute meals efficiently.
+
+        </p>
+
+    </div>
+
+    <!-- =========================
+            LIVE STATISTICS
+    ========================= -->
+
+    <div class="stats-grid">
+
+        <!-- Available -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                🍛
+
+            </div>
+
+            <h2 th:text="${availableCount}">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Available Food
+
+            </p>
+
+        </div>
+
+        <!-- Claimed -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                📦
+
+            </div>
+
+            <h2 th:text="${claimedCount}">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Claimed Food
+
+            </p>
+
+        </div>
+
+        <!-- Volunteers -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                🚚
+
+            </div>
+
+            <h2 th:text="${volunteerAssigned}">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Volunteers Assigned
+
+            </p>
+
+        </div>
+
+        <!-- Delivered -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                ✅
+
+            </div>
+
+            <h2 th:text="${deliveredCount}">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Delivered Food
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            ACTIONS
+    ========================= -->
+
+    <div class="dashboard-grid">
+
+        <!-- Available Food -->
+
+        <div class="dashboard-card">
+
+            <div class="card-icon">
+
+                🍛
+
+            </div>
+
+            <h3>
+
+                Available Food
+
+            </h3>
+
+            <p>
+
+                Browse all available food donations posted by donors
+                and claim food for your organization.
+
+            </p>
+
+            <a th:href="@{/available-food}"
+               class="dashboard-btn">
+
+                🍱 View Available Food
+
+            </a>
+
+        </div>
+
+        <!-- Claimed Food -->
+
+        <div class="dashboard-card">
+
+            <div class="card-icon">
+
+                📦
+
+            </div>
+
+            <h3>
+
+                My Claimed Food
+
+            </h3>
+
+            <p>
+
+                Track claimed donations, volunteer assignments,
+                pickup progress and deliveries.
+
+            </p>
+
+            <a th:href="@{/my-claimed-food}"
+               class="dashboard-btn">
+
+                📋 View Claimed Food
+
+            </a>
+
+        </div>
+
+        <!-- Mission -->
+
+        <div class="dashboard-card">
+
+            <div class="card-icon">
+
+                ❤️
+
+            </div>
+
+            <h3>
+
+                Our Mission
+
+            </h3>
+
+            <p>
+
+                Together we reduce food waste by connecting
+                generous donors with NGOs and volunteers.
+
+            </p>
+
+            <a th:href="@{/about}"
+               class="dashboard-btn">
+
+                🌍 Learn More
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            MOTIVATION
+    ========================= -->
+
+    <div class="dashboard-banner">
+
+        <h2>
+
+            🤝 Thank You For Serving The Community
+
+        </h2>
+
+        <p>
+
+            Every meal distributed through your NGO creates hope,
+            reduces hunger and saves food from being wasted.
+
+        </p>
+
+        <a th:href="@{/available-food}"
+           class="dashboard-btn">
+
+            🍱 Explore Food Donations
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- =========================
+        FOOTER
+========================= -->
+
+<div th:replace="~{fragments/footer :: body}"></div>
+
+</body>
+
+</html>

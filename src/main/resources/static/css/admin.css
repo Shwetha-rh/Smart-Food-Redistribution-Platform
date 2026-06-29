@@ -1,0 +1,222 @@
+/* ==================================================
+                ADMIN DASHBOARD
+================================================== */
+
+.admin-dashboard{
+
+    width:90%;
+    max-width:1450px;
+    margin:50px auto;
+
+}
+
+/* ================= HEADER ================= */
+
+.admin-header{
+
+    margin-bottom:40px;
+
+}
+
+.admin-header h1{
+
+    font-size:42px;
+    color:#2E7D32;
+    margin-bottom:10px;
+
+}
+
+.admin-header p{
+
+    color:#666;
+    font-size:18px;
+
+}
+
+/* ================= STATS ================= */
+
+.admin-stats{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+    margin-bottom:50px;
+
+}
+
+.admin-card{
+
+    background:#fff;
+    border-radius:22px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+    transition:.35s;
+
+}
+
+.admin-card:hover{
+
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+
+}
+
+.admin-icon{
+
+    width:75px;
+    height:75px;
+    margin:auto;
+    border-radius:50%;
+    background:#E8F5E9;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:34px;
+
+    margin-bottom:20px;
+
+}
+
+.admin-card h2{
+
+    color:#2E7D32;
+    font-size:38px;
+    margin-bottom:10px;
+
+}
+
+.admin-card p{
+
+    color:#666;
+    font-size:17px;
+
+}
+
+/* ================= ACTIONS ================= */
+
+.admin-actions{
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+
+}
+
+.action-card{
+
+    background:#fff;
+    border-radius:22px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+    transition:.35s;
+
+}
+
+.action-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.action-icon{
+
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:50%;
+    background:#E8F5E9;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:42px;
+
+    margin-bottom:25px;
+
+}
+
+.action-card h3{
+
+    color:#2E7D32;
+    margin-bottom:15px;
+
+}
+
+.action-card p{
+
+    color:#666;
+    line-height:1.8;
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:992px){
+
+.admin-actions{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.admin-dashboard{
+
+width:94%;
+margin:30px auto;
+
+}
+
+.admin-header{
+
+text-align:center;
+
+}
+
+.admin-header h1{
+
+font-size:32px;
+
+}
+
+.admin-header p{
+
+font-size:16px;
+
+}
+
+.admin-card{
+
+padding:25px;
+
+}
+
+.admin-card h2{
+
+font-size:30px;
+
+}
+
+.action-card{
+
+padding:25px;
+
+}
+
+.action-icon{
+
+width:70px;
+height:70px;
+font-size:32px;
+
+}
+
+}

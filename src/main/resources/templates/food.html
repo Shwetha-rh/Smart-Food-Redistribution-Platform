@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Donate Food | Smart Food
+
+    </title>
+
+    <!-- Global CSS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <!-- Navbar -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/navbar.css}">
+
+    <!-- Donate -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/donate.css}">
+
+    <!-- Footer -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/footer.css}">
+
+</head>
+
+<body>
+
+<!-- =========================
+        NAVBAR
+========================= -->
+
+<div th:replace="~{fragments/navbar :: body}"></div>
+
+<!-- =========================
+        DONATE FOOD
+========================= -->
+
+<section class="donate-container">
+
+    <!-- =========================
+            LEFT SIDE
+    ========================= -->
+
+    <div class="donate-left">
+
+        <div class="form-header">
+
+            <span class="form-badge">
+
+                🍛 Food Donation Form
+
+            </span>
+
+            <h1>
+
+                Donate Surplus Food
+
+            </h1>
+
+            <p>
+
+                Share fresh surplus food with NGOs and help reduce food
+                waste while feeding people in need.
+
+            </p>
+
+        </div>
+
+        <div th:if="${param.success}"
+             class="alert-success">
+
+            🎉 Food donated successfully!
+
+        </div>
+
+        <form
+
+                th:action="@{/food}"
+
+                th:object="${foodRequest}"
+
+                method="post">
+
+            <label>
+
+                Food Title
+
+            </label>
+
+            <input
+
+                    id="foodTitle"
+
+                    class="form-control"
+
+                    th:field="*{foodTitle}"
+
+                    placeholder="Example: Veg Biryani"
+
+                    autocomplete="off"
+
+                    required>
+
+            <label>
+
+                Description
+
+            </label>
+
+            <textarea
+
+                    id="description"
+
+                    class="form-control"
+
+                    rows="4"
+
+                    th:field="*{description}"
+
+                    placeholder="Describe the food..."
+
+                    required>
+
+            </textarea>
+
+            <label>
+
+                Food Type
+
+            </label>
+
+            <select
+
+                    id="foodType"
+
+                    class="form-control"
+
+                    th:field="*{foodType}"
+
+                    required>
+
+                <option value="">
+
+                    Select Food Type
+
+                </option>
+
+                <option value="VEG">
+
+                    🥗 Vegetarian
+
+                </option>
+
+                <option value="NON_VEG">
+
+                    🍗 Non-Vegetarian
+
+                </option>
+
+            </select>
+
+            <div class="form-row">
+
+                <div>
+
+                    <label>
+
+                        Quantity (Kg)
+
+                    </label>
+
+                    <input
+
+                            id="quantityKg"
+
+                            class="form-control"
+
+                            type="number"
+
+                            step="0.1"
+
+                            th:field="*{quantityKg}"
+
+                            placeholder="2"
+
+                            required>
+
+                </div>
+
+                <div>
+
+                    <label>
+
+                        Servings
+
+                    </label>
+
+                    <input
+
+                            id="servings"
+
+                            class="form-control"
+
+                            type="number"
+
+                            th:field="*{servings}"
+
+                            placeholder="10"
+
+                            required>
+
+                </div>
+
+            </div>
+
+            <!-- =========================
+                    LIVE LOCATION
+            ========================= -->
+
+            <label>
+
+                Pickup Address
+
+            </label>
+
+            <div class="location-box">
+
+                <input
+
+                        id="pickupAddress"
+
+                        class="form-control"
+
+                        th:field="*{pickupAddress}"
+
+                        placeholder="Enter Pickup Address"
+
+                        required>
+
+                <button
+
+                        type="button"
+
+                        class="location-btn"
+
+                        onclick="getCurrentLocation()">
+
+                    📍 Use My Current Location
+
+                </button>
+
+            </div>
+
+            <div id="locationStatus"
+                 class="location-status">
+
+            </div>
+
+            <input
+                    type="hidden"
+                    id="latitude"
+                    th:field="*{latitude}">
+
+            <input
+                    type="hidden"
+                    id="longitude"
+                    th:field="*{longitude}">
+
+            <div class="form-row">
+
+                <div>
+
+                    <label>
+
+                        City
+
+                    </label>
+
+                    <input
+
+                            id="city"
+
+                            class="form-control"
+
+                            th:field="*{city}"
+
+                            placeholder="City"
+
+                            required>
+
+                </div>
+
+                <div>
+
+                    <label>
+
+                        State
+
+                    </label>
+
+                    <input
+
+                            id="state"
+
+                            class="form-control"
+
+                            th:field="*{state}"
+
+                            placeholder="State"
+
+                            required>
+
+                </div>
+
+            </div>
+
+            <label>
+
+                Pincode
+
+            </label>
+
+            <input
+
+                    id="pincode"
+
+                    class="form-control"
+
+                    th:field="*{pincode}"
+
+                    placeholder="Pincode"
+
+                    required>
+
+            <div class="form-row">
+
+                <div>
+
+                    <label>
+
+                        Pickup Start
+
+                    </label>
+
+                    <input
+
+                            class="form-control"
+
+                            type="datetime-local"
+
+                            th:field="*{pickupStartTime}"
+
+                            required>
+
+                </div>
+
+                <div>
+
+                    <label>
+
+                        Pickup End
+
+                    </label>
+
+                    <input
+
+                            class="form-control"
+
+                            type="datetime-local"
+
+                            th:field="*{pickupEndTime}"
+
+                            required>
+
+                </div>
+
+            </div>
+
+            <label>
+
+                Expiry Time
+
+            </label>
+
+            <input
+
+                    class="form-control"
+
+                    type="datetime-local"
+
+                    th:field="*{expiryTime}"
+
+                    required>
+
+            <button
+
+                    type="submit"
+
+                    class="donate-btn">
+
+                🚀 Donate Food
+
+            </button>
+
+        </form>
+
+    </div>
+        <!-- =========================
+            RIGHT SIDE
+    ========================= -->
+
+    <div class="preview-card">
+
+        <div class="preview-header">
+
+            <div class="preview-icon">
+
+                📋
+
+            </div>
+
+            <div>
+
+                <h2>
+
+                    Live Food Preview
+
+                </h2>
+
+                <p>
+
+                    See how your donation will appear.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="image-container">
+
+            <img
+
+                    id="previewImage"
+
+                    class="preview-image"
+
+                    th:src="@{/images/default-food.jpg}"
+
+                    alt="Food Image">
+
+        </div>
+
+        <h2
+
+                id="previewTitle"
+
+                class="food-name">
+
+            Food Name
+
+        </h2>
+
+        <p
+
+                id="previewDescription"
+
+                class="food-description">
+
+            Food description will appear here.
+
+        </p>
+
+        <div class="info-box">
+
+            <span>
+
+                🌿 Food Type
+
+            </span>
+
+            <strong id="previewType">
+
+                -
+
+            </strong>
+
+        </div>
+
+        <div class="info-box">
+
+            <span>
+
+                ⚖ Quantity
+
+            </span>
+
+            <strong id="previewQty">
+
+                -
+
+            </strong>
+
+        </div>
+
+        <div class="info-box">
+
+            <span>
+
+                🍽 Servings
+
+            </span>
+
+            <strong id="previewServings">
+
+                -
+
+            </strong>
+
+        </div>
+
+        <div class="info-box">
+
+            <span>
+
+                📍 Pickup Location
+
+            </span>
+
+            <strong id="previewLocation">
+
+                Waiting for location...
+
+            </strong>
+
+        </div>
+
+        <div class="info-box">
+
+            <span>
+
+                📦 Status
+
+            </span>
+
+            <strong>
+
+                Ready For Donation
+
+            </strong>
+
+        </div>
+
+        <!-- Google Map Preview -->
+
+        <div id="mapContainer"
+             style="margin-top:20px;display:none;">
+
+            <iframe
+
+                    id="googleMap"
+
+                    width="100%"
+
+                    height="250"
+
+                    style="border-radius:15px;border:none;"
+
+                    loading="lazy"
+
+                    allowfullscreen>
+
+            </iframe>
+
+        </div>
+
+        <div class="status-box">
+
+            <h3>
+
+                ❤️ Thank You!
+
+            </h3>
+
+            <p>
+
+                Your food donation can help feed families,
+                reduce food waste and make a positive
+                impact on the community.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+        FOOTER
+========================= -->
+
+<div th:replace="~{fragments/footer :: body}"></div>
+
+<!-- =========================
+        JAVASCRIPT
+========================= -->
+
+<script th:src="@{/js/food-preview.js}"></script>
+
+<script th:src="@{/js/location.js}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Available Food | Smart Food
+
+    </title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/navbar.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/available-food.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/footer.css}">
+
+</head>
+
+<body>
+
+<!-- =========================
+        NAVBAR
+========================= -->
+
+<div th:replace="~{fragments/navbar :: body}"></div>
+
+<!-- =========================
+        PAGE
+========================= -->
+
+<section class="available-food">
+
+    <div class="page-header">
+
+        <span class="page-badge">
+
+            🍛 Available Food
+
+        </span>
+
+        <h1>
+
+            Fresh Food Donations
+
+        </h1>
+
+        <p>
+
+            Browse fresh food donated by generous donors and claim
+            meals for your NGO before they expire.
+
+        </p>
+
+    </div>
+
+    <div class="food-grid">
+
+        <div class="food-card"
+
+             th:each="food : ${foods}">
+
+            <div class="food-icon">
+
+                🍱
+
+            </div>
+
+            <h2 th:text="${food.foodTitle}">
+
+                Veg Biryani
+
+            </h2>
+
+            <p>
+
+                <strong>👤 Donor:</strong>
+
+                <span th:text="${food.donorName}">
+
+                    Shwetha
+
+                </span>
+
+            </p>
+
+            <p>
+
+                <strong>📍 City:</strong>
+
+                <span th:text="${food.city}">
+
+                    Bangalore
+
+                </span>
+
+            </p>
+
+            <p>
+
+                <strong>⚖ Quantity:</strong>
+
+                <span th:text="${food.quantityKg}">
+
+                    10
+
+                </span>
+
+                Kg
+
+            </p>
+
+            <p>
+
+                <strong>🍽 Servings:</strong>
+
+                <span th:text="${food.servings}">
+
+                    20
+
+                </span>
+
+            </p>
+
+            <p>
+
+                <strong>⏰ Expiry:</strong>
+
+                <span
+                    th:text="${#temporals.format(food.expiryTime,'dd MMM yyyy, hh:mm a')}">
+
+                </span>
+
+            </p>
+
+            <div class="status">
+
+                ✅ AVAILABLE
+
+            </div>
+                        <div class="food-actions">
+
+                <a th:href="@{/claim/{id}(id=${food.id})}"
+
+                   class="claim-btn">
+
+                    🍱 Claim Food
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            INFO BANNER
+    ========================= -->
+
+    <div class="food-banner">
+
+        <h2>
+
+            ❤️ Together We Can Reduce Food Waste
+
+        </h2>
+
+        <p>
+
+            Claim available food quickly and ensure it reaches people
+            in need before it expires. Every successful claim helps
+            reduce hunger and protects the environment.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- =========================
+        FOOTER
+========================= -->
+
+<div th:replace="~{fragments/footer :: body}"></div>
+
+<!-- =========================
+        JAVASCRIPT
+========================= -->
+
+<script th:src="@{/js/food-images.js}"></script>
+
+</body>
+
+</html>

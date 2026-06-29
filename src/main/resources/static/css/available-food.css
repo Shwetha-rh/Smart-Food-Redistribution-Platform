@@ -1,0 +1,260 @@
+/* ==================================================
+                AVAILABLE FOOD PAGE
+================================================== */
+
+.available-food{
+
+    width:90%;
+    max-width:1450px;
+    margin:50px auto;
+
+}
+
+/* =========================
+        HEADER
+========================= */
+
+.page-header{
+
+    margin-bottom:45px;
+    text-align:center;
+
+}
+
+.page-badge{
+
+    display:inline-block;
+    background:#E8F5E9;
+    color:#2E7D32;
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:600;
+    margin-bottom:18px;
+
+}
+
+.page-header h1{
+
+    color:#2E7D32;
+    font-size:42px;
+    margin-bottom:12px;
+
+}
+
+.page-header p{
+
+    color:#666;
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+
+}
+
+/* =========================
+        GRID
+========================= */
+
+.food-grid{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+    gap:30px;
+
+}
+
+/* =========================
+        CARD
+========================= */
+
+.food-card{
+
+    background:white;
+    border-radius:22px;
+    padding:35px;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+    transition:.3s;
+
+}
+
+.food-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.food-icon{
+
+    width:90px;
+    height:90px;
+    margin:auto;
+    margin-bottom:20px;
+
+    border-radius:50%;
+    background:#E8F5E9;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:42px;
+
+}
+
+.food-card h2{
+
+    color:#2E7D32;
+    text-align:center;
+    margin-bottom:20px;
+
+}
+
+.food-card p{
+
+    color:#555;
+    margin-bottom:12px;
+    line-height:1.7;
+
+}
+
+/* =========================
+        STATUS
+========================= */
+
+.status{
+
+    margin-top:20px;
+
+    background:#E8F5E9;
+    color:#2E7D32;
+
+    text-align:center;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    font-weight:700;
+
+}
+
+/* =========================
+        BUTTON
+========================= */
+
+.food-actions{
+
+    margin-top:25px;
+
+}
+
+.claim-btn{
+
+    display:block;
+
+    width:100%;
+
+    text-align:center;
+
+    background:#2E7D32;
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.claim-btn:hover{
+
+    background:#1B5E20;
+
+    transform:translateY(-2px);
+
+}
+
+/* =========================
+        BANNER
+========================= */
+
+.food-banner{
+
+    margin-top:60px;
+
+    background:linear-gradient(135deg,#2E7D32,#43A047);
+
+    color:white;
+
+    border-radius:25px;
+
+    padding:60px;
+
+    text-align:center;
+
+}
+
+.food-banner h2{
+
+    font-size:34px;
+
+    margin-bottom:20px;
+
+}
+
+.food-banner p{
+
+    max-width:750px;
+
+    margin:auto;
+
+    line-height:1.9;
+
+}
+
+/* =========================
+        RESPONSIVE
+========================= */
+
+@media(max-width:992px){
+
+.food-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:768px){
+
+.food-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.page-header h1{
+
+font-size:32px;
+
+}
+
+.food-banner{
+
+padding:35px 25px;
+
+}
+
+.food-banner h2{
+
+font-size:26px;
+
+}
+
+}

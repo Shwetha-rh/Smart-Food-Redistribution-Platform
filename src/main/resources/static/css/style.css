@@ -1,0 +1,220 @@
+/* ==========================================
+            GOOGLE FONT
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================
+            RESET
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#F5F8F6;
+
+    color:#222;
+
+    overflow-x:hidden;
+
+}
+
+/* ==========================================
+            GLOBAL LINKS
+========================================== */
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* ==========================================
+            GLOBAL BUTTON
+========================================== */
+
+.sf-btn{
+
+    display:inline-block;
+
+    padding:14px 30px;
+
+    background:#2E7D32;
+
+    color:#fff;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-weight:600;
+
+}
+
+.sf-btn:hover{
+
+    background:#1B5E20;
+
+    transform:translateY(-2px);
+
+}
+
+/* ==========================================
+            GLOBAL CONTAINER
+========================================== */
+
+.sf-container{
+
+    width:90%;
+
+    max-width:1400px;
+
+    margin:auto;
+
+}
+
+/* ==========================================
+            TITLES
+========================================== */
+
+.sf-title{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    color:#2E7D32;
+
+}
+
+.sf-subtitle{
+
+    font-size:18px;
+
+    color:#666;
+
+    margin-top:10px;
+
+    line-height:1.8;
+
+}
+
+/* ==========================================
+            CARDS
+========================================== */
+
+.sf-card{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+}
+
+.sf-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+/* ==========================================
+            ICON CIRCLE
+========================================== */
+
+.sf-icon{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    background:#E8F5E9;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:30px;
+
+    margin-bottom:20px;
+
+}
+
+/* ==========================================
+            SECTION
+========================================== */
+
+.sf-section{
+
+    width:90%;
+
+    max-width:1400px;
+
+    margin:60px auto;
+
+}
+
+/* ==========================================
+            GRID
+========================================== */
+
+.sf-grid{
+
+    display:grid;
+
+    gap:25px;
+
+}
+
+/* ==========================================
+            RESPONSIVE
+========================================== */
+
+@media(max-width:992px){
+
+.sf-title{
+
+font-size:34px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.sf-title{
+
+font-size:28px;
+
+}
+
+.sf-section{
+
+width:95%;
+
+}
+
+}
